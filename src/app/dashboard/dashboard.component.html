@@ -20,8 +20,7 @@
           <mat-spinner diameter="40"></mat-spinner>
         </div>
         <p *ngIf="error$ | async as error" class="error" role="alert">{{ error }}</p>
-        <table
-          mat-table
+        <mat-table
           [dataSource]="(clients$ | async) || []"
           matSort
           class="client-table"
@@ -38,9 +37,9 @@
           <ng-container matColumnDef="status">
             <th mat-header-cell *matHeaderCellDef>Status</th>
             <td mat-cell *matCellDef="let client">
-              <mat-chip-list>
+              <mat-chip-set>
                 <mat-chip [class.active]="client.status === 'Active'">{{ client.status }}</mat-chip>
-              </mat-chip-list>
+              </mat-chip-set>
             </td>
           </ng-container>
           <ng-container matColumnDef="tier">
@@ -63,7 +62,7 @@
             class="clickable-row"
             [attr.data-testid]="'client-row-' + row.id"
           ></tr>
-        </table>
+        </mat-table>
       </mat-card-content>
     </mat-card>
   </div>
