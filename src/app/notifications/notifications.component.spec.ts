@@ -1,7 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { NoopAnimationsModule } from '@angular/platform-browser/animations';
 import { provideMockStore, MockStore } from '@ngrx/store/testing';
-import { FlexLayoutModule } from '@angular/flex-layout';
+
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { MatLegacyCardModule as MatCardModule } from '@angular/material/legacy-card';
 import {
@@ -51,7 +51,7 @@ describe('NotificationsComponent — characterization baseline', () => {
       declarations: [NotificationsComponent, RenderCountComponent],
       imports: [
         NoopAnimationsModule,
-        FlexLayoutModule,
+
         MatToolbarModule,
         MatCardModule,
         MatSlideToggleModule,
@@ -123,9 +123,9 @@ describe('NotificationsComponent — characterization baseline', () => {
     expect(panel).toBeTruthy();
   });
 
-  it('has flex-layout directives in preference rows', () => {
-    const fxRows = fixture.nativeElement.querySelectorAll('[fxLayout]');
-    expect(fxRows.length).toBeGreaterThan(0);
+  it('has pref-row CSS class on preference rows', () => {
+    const rows = fixture.nativeElement.querySelectorAll('.pref-row');
+    expect(rows.length).toBeGreaterThan(0);
   });
 
   it('snapshot: notifications DOM structure', () => {

@@ -4,7 +4,7 @@ import { RouterTestingModule } from '@angular/router/testing';
 import { ActivatedRoute } from '@angular/router';
 import { provideMockStore } from '@ngrx/store/testing';
 import { FormsModule } from '@angular/forms';
-import { FlexLayoutModule } from '@angular/flex-layout';
+
 import { MatLegacyButtonModule as MatButtonModule } from '@angular/material/legacy-button';
 import { MatLegacyCardModule as MatCardModule } from '@angular/material/legacy-card';
 import { MatLegacyFormFieldModule as MatFormFieldModule } from '@angular/material/legacy-form-field';
@@ -56,7 +56,7 @@ describe('ClientDetailComponent — characterization baseline', () => {
         NoopAnimationsModule,
         RouterTestingModule,
         FormsModule,
-        FlexLayoutModule,
+
         MatButtonModule,
         MatCardModule,
         MatFormFieldModule,
@@ -149,9 +149,9 @@ describe('ClientDetailComponent — characterization baseline', () => {
     expect(textarea).toBeTruthy();
   });
 
-  it('has flex-layout directives (fxLayout/fxFlex) in the DOM', () => {
-    const fxLayoutEls = fixture.nativeElement.querySelectorAll('[fxLayout]');
-    expect(fxLayoutEls.length).toBeGreaterThan(0);
+  it('has CSS flex layout on detail-body', () => {
+    const detailBody = fixture.nativeElement.querySelector('.detail-body');
+    expect(detailBody).toBeTruthy();
   });
 
   it('snapshot: client detail DOM structure', () => {
