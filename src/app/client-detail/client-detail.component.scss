@@ -5,6 +5,10 @@
 }
 
 .client-detail-header {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
   margin-bottom: 16px;
 }
 
@@ -51,6 +55,41 @@
   font-size: 18px;
   font-weight: 600;
   margin: 4px 0 16px;
+}
+
+.detail-body {
+  display: flex;
+  flex-direction: row;
+  gap: 16px;
+}
+
+.detail-main {
+  flex: 1 1 60%;
+  max-width: 60%;
+}
+
+.detail-sidebar {
+  flex: 1 1 40%;
+  max-width: 40%;
+}
+
+.overview-fields {
+  display: flex;
+  flex-direction: row;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 959px) {
+  .detail-body {
+    flex-direction: column;
+  }
+
+  .detail-main,
+  .detail-sidebar {
+    flex: 1 1 100%;
+    max-width: 100%;
+  }
 }
 
 .notes-field {
