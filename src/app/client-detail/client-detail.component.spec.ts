@@ -21,6 +21,7 @@ import { Client } from '../models';
   // eslint-disable-next-line @angular-eslint/component-selector
   selector: 'bofa-legacy-sparkline',
   template: '<div data-testid="legacy-sparkline">mock</div>',
+  standalone: false,
 })
 class MockSparklineComponent {
   @Input() data: number[] = [];

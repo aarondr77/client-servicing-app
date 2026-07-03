@@ -1,6 +1,7 @@
 import { Component, Input, OnChanges } from '@angular/core';
 
 @Component({
+  standalone: false,
   selector: 'bofa-legacy-sparkline',
   template: `
     <svg
