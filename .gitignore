@@ -45,3 +45,4 @@ Thumbs.db
 /cypress/videos
 /cypress/screenshots
 /cypress/downloads
+/cypress/snapshots/**/__diff_output__
