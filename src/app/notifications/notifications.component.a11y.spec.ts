@@ -2,7 +2,6 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { NoopAnimationsModule } from '@angular/platform-browser/animations';
 import { provideMockStore } from '@ngrx/store/testing';
 import { axe } from 'jest-axe';
-import { FlexLayoutModule } from '@angular/flex-layout';
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { MatLegacyCardModule as MatCardModule } from '@angular/material/legacy-card';
 import { MatLegacyDialogModule as MatDialogModule } from '@angular/material/legacy-dialog';
@@ -20,7 +19,6 @@ describe('NotificationsComponent a11y', () => {
       declarations: [NotificationsComponent, RenderCountComponent],
       imports: [
         NoopAnimationsModule,
-        FlexLayoutModule,
         MatToolbarModule,
         MatCardModule,
         MatSlideToggleModule,

@@ -1,6 +1,5 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FlexLayoutModule } from '@angular/flex-layout';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { RouterModule } from '@angular/router';
 
@@ -40,20 +39,12 @@ const MATERIAL = [
 
 @NgModule({
   declarations: [CurrencyCompactPipe],
-  imports: [
-    CommonModule,
-    FormsModule,
-    ReactiveFormsModule,
-    RouterModule,
-    FlexLayoutModule,
-    ...MATERIAL,
-  ],
+  imports: [CommonModule, FormsModule, ReactiveFormsModule, RouterModule, ...MATERIAL],
   exports: [
     CommonModule,
     FormsModule,
     ReactiveFormsModule,
     RouterModule,
-    FlexLayoutModule,
     CurrencyCompactPipe,
     ...MATERIAL,
   ],

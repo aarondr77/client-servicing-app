@@ -6,6 +6,60 @@
 
 .client-detail-header {
   margin-bottom: 16px;
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  justify-content: space-between;
+  align-items: center;
+  align-content: center;
+}
+
+.detail-body {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+
+  > .detail-main,
+  > .detail-side {
+    flex: 1 1 100%;
+    box-sizing: border-box;
+  }
+
+  > .detail-main {
+    max-width: 60%;
+    margin-right: 16px;
+  }
+
+  > .detail-side {
+    max-width: 40%;
+  }
+}
+
+.stat-row {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  box-sizing: border-box;
+
+  > *:not(:last-child) {
+    margin-right: 24px;
+  }
+}
+
+@media (max-width: 959.98px) {
+  .detail-body {
+    flex-direction: column;
+  }
+
+  .detail-body > .detail-main {
+    max-width: 100%;
+    margin-right: 0;
+    margin-bottom: 16px;
+  }
+
+  .detail-body > .detail-side {
+    max-width: 100%;
+  }
 }
 
 .client-detail-header-card {

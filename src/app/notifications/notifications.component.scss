@@ -18,6 +18,12 @@ legend {
 .pref-row {
   padding: 12px 0;
   border-bottom: 1px solid #eee;
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  justify-content: space-between;
+  align-items: center;
+  align-content: center;
 }
 
 label {

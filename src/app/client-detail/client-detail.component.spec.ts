@@ -76,10 +76,21 @@ describe('ClientDetailComponent (characterization baseline)', () => {
     expect(badge.classList).toContain('active');
   });
 
-  it('applies flex-layout row direction on the header container (C1 guard)', () => {
+  // C1 guard. At the Angular-14 baseline this asserted flex-layout's inline
+  // style output (`header.style.flexDirection === 'row'`). At 15->16 the
+  // @angular/flex-layout directive is replaced by scoped component CSS (KB-6),
+  // so the row layout is no longer an inline style and jsdom does not apply
+  // component stylesheets. The observable layout parity is now enforced by the
+  // Cypress visual-regression snapshot (client-detail-branded); this unit guard
+  // pins the surviving structural contract: the flex container and its two
+  // space-between children (nav group + status badge) in order.
+  it('keeps the header flex container contract (C1 guard)', () => {
     const header = el.querySelector('.client-detail-header') as HTMLElement;
-    expect(header.style.flexDirection).toBe('row');
-    expect(header.style.display).toBe('flex');
+    expect(header).toBeTruthy();
+    const children = Array.from(header.children);
+    expect(children.length).toBe(2);
+    expect(children[0].querySelector('[data-testid="back-btn"]')).toBeTruthy();
+    expect(children[1].getAttribute('data-testid')).toBe('client-status-badge');
   });
 
   it('formats the balance with the currency-compact pipe', () => {

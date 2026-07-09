@@ -1,5 +1,5 @@
 <div class="client-detail-page" data-testid="client-detail-page" *ngIf="client$ | async as client">
-  <div class="client-detail-header" fxLayout="row" fxLayoutAlign="space-between center">
+  <div class="client-detail-header">
     <div>
       <button mat-button (click)="goBack()" data-testid="back-btn">
         <mat-icon>arrow_back</mat-icon>
@@ -27,14 +27,14 @@
     </mat-card-header>
   </mat-card>
 
-  <div fxLayout="row" fxLayout.lt-md="column" fxLayoutGap="16px" class="detail-body">
-    <div fxFlex="60" fxFlex.lt-md="100">
+  <div class="detail-body">
+    <div class="detail-main">
       <mat-card class="info-panel">
         <mat-card-header>
           <mat-card-title>Account Overview</mat-card-title>
         </mat-card-header>
         <mat-card-content>
-          <div fxLayout="row" fxLayoutGap="24px" fxLayoutWrap>
+          <div class="stat-row">
             <div>
               <p class="label">Balance</p>
               <p class="value">{{ client.balance | currencyCompact }}</p>
@@ -69,7 +69,7 @@
       </mat-card>
     </div>
 
-    <div fxFlex="40" fxFlex.lt-md="100">
+    <div class="detail-side">
       <mat-card class="sparkline-panel">
         <mat-card-header>
           <mat-card-title>Balance Trend</mat-card-title>
